@@ -5,7 +5,7 @@
     { id: "enfermagem", name: "Enfermagem", color: "#00B4D8", isTeam: true },
     { id: "farmacia", name: "Farmácia", color: "#8B5CF6", isTeam: true },
     { id: "saude-coletiva", name: "Saúde Coletiva", color: "#16A34A", isTeam: true },
-    { id: "diversos", name: "Diversos", color: "#EC4899", isTeam: false },
+    { id: "bonus", name: "Bônus", color: "#EC4899", isTeam: false },
     { id: "fonoaudiologia", name: "Fonoaudiologia", color: "#3B82F6", isTeam: true }
   ];
 
@@ -427,7 +427,7 @@
       state.isSpinning = false;
       const winner = CATEGORIES[randomIndex];
       const ruleNote =
-        winner.name === "Diversos"
+        winner.name === "Bônus"
           ? "Rodada aberta! Todas as equipes disputam."
           : `Vez da equipe de <strong>${winner.name}</strong>.`;
 
