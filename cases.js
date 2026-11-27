@@ -31,8 +31,8 @@ const CATEGORIES = [
     isTeam: true
   },
   {
-    id: "diversos",
-    name: "Diversos",
+    id: "bonus",
+    name: "Bônus",
     color: "#EC4899",
     isTeam: false
   },
@@ -2447,7 +2447,7 @@ const CASES = [
   },
   {
     "id": "DIV-01",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante o acolhimento multiprofissional na UBS, uma ferramenta de transcrição e resumo de consulta apaga trechos em que o usuário relata medo de retornar para casa e episódios recorrentes de ameaça verbal, resumindo o atendimento apenas como 'insônia leve'.",
     "verdict": "Bug",
     "risk": "A síntese automática filtra informações psicossociais sensíveis e apaga indicadores críticos de violência e vulnerabilidade no prontuário.",
@@ -2455,7 +2455,7 @@ const CASES = [
   },
   {
     "id": "DIV-02",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de regulação estadual de leitos, ao conduzir algoritmo de priorização de transferência, após 10 horas seguidas de atendimento sem pausa e com equipe reduzida, o profissional acelerou a consulta e deixou de investigar sinais de alerta. A situação envolve diretamente viés de cadastro que penaliza municípios menores, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "Exaustão física e cognitiva decorrente de subdimensionamento e jornadas extensas compromete a atenção sustentada e a segurança do cuidado.",
@@ -2463,7 +2463,7 @@ const CASES = [
   },
   {
     "id": "DIV-03",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado ao teleatendimento e telessaúde, durante triagem inicial por chatbot, um assistente de IA gerou resumo automático incompleto da consulta e o profissional, sobrecarregado por atrasos na agenda, validou o texto sem revisá-lo. A situação envolve diretamente idoso com dificuldade digital sem canal humano alternativo, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "O offloading cognitivo induzido por ferramenta imprecisa (Bug) combinado à pressão por tempo (Burnout) propaga erros no prontuário e no plano terapêutico.",
@@ -2471,7 +2471,7 @@ const CASES = [
   },
   {
     "id": "DIV-04",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de uma reunião de matriciamento eMulti, no momento de painel de produtividade por profissional, uma atualização no prontuário eletrônico ocultou alertas de alergia e duplicidade entre unidades da rede. A situação envolve diretamente redução de visitas conjuntas para bater meta numérica, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Falha de integração e regressão de software comprometem barreiras de segurança assistencial, elevando o risco de evento adverso evitável.",
@@ -2479,7 +2479,7 @@ const CASES = [
   },
   {
     "id": "DIV-05",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de prontuário eletrônico integrado, ao realizar preenchimento automático por copiar/colar, pressionado por metas numéricas de produção por turno, o trabalhador preencheu evoluções de forma mecânica sem tempo para escuta qualificada. A situação envolve diretamente propagação de erro diagnóstico entre turnos, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O produtivismo e a sobrecarga organizacional esvaziam o vínculo terapêutico e aumentam o risco de omissão de informações clínicas relevantes.",
@@ -2487,7 +2487,7 @@ const CASES = [
   },
   {
     "id": "DIV-06",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em ouvidoria ativa do SUS, na etapa de classificação automática de manifestações, um algoritmo de agendamento concentrou casos de alta complexidade no mesmo horário e o trabalhador, já no limite emocional, não conseguiu realizar acolhimento integral. A situação envolve diretamente denúncia grave de racismo institucional arquivada como dúvida, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Regra de agendamento cega à complexidade clínica (Bug) agrava a sobrecarga assistencial (Burnout), comprometendo vínculo e resolutividade.",
@@ -2495,7 +2495,7 @@ const CASES = [
   },
   {
     "id": "DIV-07",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de urgência e emergência, ao conduzir protocolo de sepse com alertas em cascata, um painel de indicadores territoriais apresentou dados defasados por falha de sincronização entre e-SUS e base municipal. A situação envolve diretamente fadiga de alertas e atraso na primeira hora, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "A inconsistência na extração de dados distorce o diagnóstico situacional e induz decisões equivocadas de alocação de equipe.",
@@ -2503,7 +2503,7 @@ const CASES = [
   },
   {
     "id": "DIV-08",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado à atenção psicossocial, durante transcrição automática de consulta, acumulando demandas de dois setores simultaneamente por falta de cobertura de férias, o profissional teve lapso de conferência na etapa final do cuidado. A situação envolve diretamente quebra de sigilo e exposição de dados sensíveis, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O acúmulo de funções e a fadiga decisória elevam diretamente a probabilidade de erro humano não intencional em processos críticos.",
@@ -2511,7 +2511,7 @@ const CASES = [
   },
   {
     "id": "DIV-09",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de gestão de escalas e plantões, no momento de distribuição automatizada de cobertura, o software de apoio sugeriu conduta desatualizada por falta de manutenção e o profissional, fatigado após múltiplas interrupções, aplicou sem confrontar o protocolo vigente. A situação envolve diretamente dobras consecutivas sem intervalo mínimo de descanso, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Base desatualizada do sistema (Bug) encontra baixa energia cognitiva para checagem crítica (Burnout), elevando o risco de conduta inadequada.",
@@ -2519,7 +2519,7 @@ const CASES = [
   },
   {
     "id": "DIV-10",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de vigilância integrada, ao realizar cruzamento de bases e-SUS e SINAN, um sistema de triagem automática rebaixou a prioridade clínica por não reconhecer sintomas atípicos descritos fora do formulário fechado. A situação envolve diretamente falha de interoperabilidade deixando território sem resposta, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Viés de desenho do formulário e baixa sensibilidade do algoritmo atrasam o acesso oportuno de casos potencialmente graves.",
@@ -2527,7 +2527,7 @@ const CASES = [
   },
   {
     "id": "DIV-11",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em acolhimento multiprofissional na UBS, na etapa de resumo automático de queixas por IA, diante de filas extensas e cobranças constantes no balcão/recepção, a equipe reduziu orientações educativas essenciais ao usuário. A situação envolve diretamente sinais sutis de violência doméstica apagados no resumo, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O estresse crônico e a pressão por vazão rápida prejudicam o letramento em saúde e aumentam retornos evitáveis e insegurança no autocuidado.",
@@ -2535,7 +2535,7 @@ const CASES = [
   },
   {
     "id": "DIV-12",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de regulação estadual de leitos, ao conduzir algoritmo de priorização de transferência, uma triagem digital classificou incorretamente o risco territorial e a equipe reduzida, focada apenas em apagar incêndios, suspendeu a visita domiciliar prioritária. A situação envolve diretamente viés de cadastro que penaliza municípios menores, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Falha de estratificação automatizada (Bug) associada à escassez de equipe e estresse (Burnout) amplia iniquidades de acesso no território.",
@@ -2543,7 +2543,7 @@ const CASES = [
   },
   {
     "id": "DIV-13",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado ao teleatendimento e telessaúde, durante triagem inicial por chatbot, uma planilha automatizada de agenda e encaminhamentos trocou códigos de prioridade após erro de fórmula. A situação envolve diretamente idoso com dificuldade digital sem canal humano alternativo, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Erro lógico na automação desorganiza a fila assistencial e expõe usuários em condição crítica a espera prolongada.",
@@ -2551,7 +2551,7 @@ const CASES = [
   },
   {
     "id": "DIV-14",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de uma reunião de matriciamento eMulti, no momento de painel de produtividade por profissional, após sucessivos plantões noturnos em dobra, o trabalhador apresentou lentidão de raciocínio clínico e dificuldade de articular a rede de apoio. A situação envolve diretamente redução de visitas conjuntas para bater meta numérica, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "A privação de sono e o esgotamento profissional reduzem a capacidade de julgamento complexo e afetam a continuidade do cuidado no SUS.",
@@ -2559,7 +2559,7 @@ const CASES = [
   },
   {
     "id": "DIV-15",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de prontuário eletrônico integrado, ao realizar preenchimento automático por copiar/colar, o sistema disparou dezenas de alertas repetitivos de baixa relevância enquanto a equipe, exausta no fim do turno, silenciou os avisos sem conferir o caso crítico. A situação envolve diretamente propagação de erro diagnóstico entre turnos, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Fadiga de alarmes mal calibrados (Bug) soma-se ao esgotamento da equipe (Burnout), criando ponto cego grave para deterioração clínica.",
@@ -2567,7 +2567,7 @@ const CASES = [
   },
   {
     "id": "DIV-16",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em ouvidoria ativa do SUS, na etapa de classificação automática de manifestações, um algoritmo de apoio à decisão sugeriu conduta padronizada baseada apenas no código CID, ignorando comorbidades registradas em texto livre. A situação envolve diretamente denúncia grave de racismo institucional arquivada como dúvida, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "O modelo algorítmico opera com regras rígidas e não interpreta variáveis clínicas contextuais, gerando recomendação incompleta ou inadequada.",
@@ -2575,7 +2575,7 @@ const CASES = [
   },
   {
     "id": "DIV-17",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de urgência e emergência, ao conduzir protocolo de sepse com alertas em cascata, após 10 horas seguidas de atendimento sem pausa e com equipe reduzida, o profissional acelerou a consulta e deixou de investigar sinais de alerta. A situação envolve diretamente fadiga de alertas e atraso na primeira hora, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "Exaustão física e cognitiva decorrente de subdimensionamento e jornadas extensas compromete a atenção sustentada e a segurança do cuidado.",
@@ -2583,7 +2583,7 @@ const CASES = [
   },
   {
     "id": "DIV-18",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado à atenção psicossocial, durante transcrição automática de consulta, um assistente de IA gerou resumo automático incompleto da consulta e o profissional, sobrecarregado por atrasos na agenda, validou o texto sem revisá-lo. A situação envolve diretamente quebra de sigilo e exposição de dados sensíveis, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "O offloading cognitivo induzido por ferramenta imprecisa (Bug) combinado à pressão por tempo (Burnout) propaga erros no prontuário e no plano terapêutico.",
@@ -2591,7 +2591,7 @@ const CASES = [
   },
   {
     "id": "DIV-19",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de gestão de escalas e plantões, no momento de distribuição automatizada de cobertura, uma atualização no prontuário eletrônico ocultou alertas de alergia e duplicidade entre unidades da rede. A situação envolve diretamente dobras consecutivas sem intervalo mínimo de descanso, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Falha de integração e regressão de software comprometem barreiras de segurança assistencial, elevando o risco de evento adverso evitável.",
@@ -2599,7 +2599,7 @@ const CASES = [
   },
   {
     "id": "DIV-20",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de vigilância integrada, ao realizar cruzamento de bases e-SUS e SINAN, pressionado por metas numéricas de produção por turno, o trabalhador preencheu evoluções de forma mecânica sem tempo para escuta qualificada. A situação envolve diretamente falha de interoperabilidade deixando território sem resposta, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O produtivismo e a sobrecarga organizacional esvaziam o vínculo terapêutico e aumentam o risco de omissão de informações clínicas relevantes.",
@@ -2607,7 +2607,7 @@ const CASES = [
   },
   {
     "id": "DIV-21",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em acolhimento multiprofissional na UBS, na etapa de resumo automático de queixas por IA, um algoritmo de agendamento concentrou casos de alta complexidade no mesmo horário e o trabalhador, já no limite emocional, não conseguiu realizar acolhimento integral. A situação envolve diretamente sinais sutis de violência doméstica apagados no resumo, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Regra de agendamento cega à complexidade clínica (Bug) agrava a sobrecarga assistencial (Burnout), comprometendo vínculo e resolutividade.",
@@ -2615,7 +2615,7 @@ const CASES = [
   },
   {
     "id": "DIV-22",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de regulação estadual de leitos, ao conduzir algoritmo de priorização de transferência, um painel de indicadores territoriais apresentou dados defasados por falha de sincronização entre e-SUS e base municipal. A situação envolve diretamente viés de cadastro que penaliza municípios menores, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "A inconsistência na extração de dados distorce o diagnóstico situacional e induz decisões equivocadas de alocação de equipe.",
@@ -2623,7 +2623,7 @@ const CASES = [
   },
   {
     "id": "DIV-23",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado ao teleatendimento e telessaúde, durante triagem inicial por chatbot, acumulando demandas de dois setores simultaneamente por falta de cobertura de férias, o profissional teve lapso de conferência na etapa final do cuidado. A situação envolve diretamente idoso com dificuldade digital sem canal humano alternativo, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O acúmulo de funções e a fadiga decisória elevam diretamente a probabilidade de erro humano não intencional em processos críticos.",
@@ -2631,7 +2631,7 @@ const CASES = [
   },
   {
     "id": "DIV-24",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de uma reunião de matriciamento eMulti, no momento de painel de produtividade por profissional, o software de apoio sugeriu conduta desatualizada por falta de manutenção e o profissional, fatigado após múltiplas interrupções, aplicou sem confrontar o protocolo vigente. A situação envolve diretamente redução de visitas conjuntas para bater meta numérica, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Base desatualizada do sistema (Bug) encontra baixa energia cognitiva para checagem crítica (Burnout), elevando o risco de conduta inadequada.",
@@ -2639,7 +2639,7 @@ const CASES = [
   },
   {
     "id": "DIV-25",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de prontuário eletrônico integrado, ao realizar preenchimento automático por copiar/colar, um sistema de triagem automática rebaixou a prioridade clínica por não reconhecer sintomas atípicos descritos fora do formulário fechado. A situação envolve diretamente propagação de erro diagnóstico entre turnos, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Viés de desenho do formulário e baixa sensibilidade do algoritmo atrasam o acesso oportuno de casos potencialmente graves.",
@@ -2647,7 +2647,7 @@ const CASES = [
   },
   {
     "id": "DIV-26",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em ouvidoria ativa do SUS, na etapa de classificação automática de manifestações, diante de filas extensas e cobranças constantes no balcão/recepção, a equipe reduziu orientações educativas essenciais ao usuário. A situação envolve diretamente denúncia grave de racismo institucional arquivada como dúvida, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O estresse crônico e a pressão por vazão rápida prejudicam o letramento em saúde e aumentam retornos evitáveis e insegurança no autocuidado.",
@@ -2655,7 +2655,7 @@ const CASES = [
   },
   {
     "id": "DIV-27",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de urgência e emergência, ao conduzir protocolo de sepse com alertas em cascata, uma triagem digital classificou incorretamente o risco territorial e a equipe reduzida, focada apenas em apagar incêndios, suspendeu a visita domiciliar prioritária. A situação envolve diretamente fadiga de alertas e atraso na primeira hora, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Falha de estratificação automatizada (Bug) associada à escassez de equipe e estresse (Burnout) amplia iniquidades de acesso no território.",
@@ -2663,7 +2663,7 @@ const CASES = [
   },
   {
     "id": "DIV-28",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado à atenção psicossocial, durante transcrição automática de consulta, uma planilha automatizada de agenda e encaminhamentos trocou códigos de prioridade após erro de fórmula. A situação envolve diretamente quebra de sigilo e exposição de dados sensíveis, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Erro lógico na automação desorganiza a fila assistencial e expõe usuários em condição crítica a espera prolongada.",
@@ -2671,7 +2671,7 @@ const CASES = [
   },
   {
     "id": "DIV-29",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de gestão de escalas e plantões, no momento de distribuição automatizada de cobertura, após sucessivos plantões noturnos em dobra, o trabalhador apresentou lentidão de raciocínio clínico e dificuldade de articular a rede de apoio. A situação envolve diretamente dobras consecutivas sem intervalo mínimo de descanso, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "A privação de sono e o esgotamento profissional reduzem a capacidade de julgamento complexo e afetam a continuidade do cuidado no SUS.",
@@ -2679,7 +2679,7 @@ const CASES = [
   },
   {
     "id": "DIV-30",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de vigilância integrada, ao realizar cruzamento de bases e-SUS e SINAN, o sistema disparou dezenas de alertas repetitivos de baixa relevância enquanto a equipe, exausta no fim do turno, silenciou os avisos sem conferir o caso crítico. A situação envolve diretamente falha de interoperabilidade deixando território sem resposta, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Fadiga de alarmes mal calibrados (Bug) soma-se ao esgotamento da equipe (Burnout), criando ponto cego grave para deterioração clínica.",
@@ -2687,7 +2687,7 @@ const CASES = [
   },
   {
     "id": "DIV-31",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em acolhimento multiprofissional na UBS, na etapa de resumo automático de queixas por IA, um algoritmo de apoio à decisão sugeriu conduta padronizada baseada apenas no código CID, ignorando comorbidades registradas em texto livre. A situação envolve diretamente sinais sutis de violência doméstica apagados no resumo, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "O modelo algorítmico opera com regras rígidas e não interpreta variáveis clínicas contextuais, gerando recomendação incompleta ou inadequada.",
@@ -2695,7 +2695,7 @@ const CASES = [
   },
   {
     "id": "DIV-32",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de regulação estadual de leitos, ao conduzir algoritmo de priorização de transferência, após 10 horas seguidas de atendimento sem pausa e com equipe reduzida, o profissional acelerou a consulta e deixou de investigar sinais de alerta. A situação envolve diretamente viés de cadastro que penaliza municípios menores, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "Exaustão física e cognitiva decorrente de subdimensionamento e jornadas extensas compromete a atenção sustentada e a segurança do cuidado.",
@@ -2703,7 +2703,7 @@ const CASES = [
   },
   {
     "id": "DIV-33",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado ao teleatendimento e telessaúde, durante triagem inicial por chatbot, um assistente de IA gerou resumo automático incompleto da consulta e o profissional, sobrecarregado por atrasos na agenda, validou o texto sem revisá-lo. A situação envolve diretamente idoso com dificuldade digital sem canal humano alternativo, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "O offloading cognitivo induzido por ferramenta imprecisa (Bug) combinado à pressão por tempo (Burnout) propaga erros no prontuário e no plano terapêutico.",
@@ -2711,7 +2711,7 @@ const CASES = [
   },
   {
     "id": "DIV-34",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de uma reunião de matriciamento eMulti, no momento de painel de produtividade por profissional, uma atualização no prontuário eletrônico ocultou alertas de alergia e duplicidade entre unidades da rede. A situação envolve diretamente redução de visitas conjuntas para bater meta numérica, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Falha de integração e regressão de software comprometem barreiras de segurança assistencial, elevando o risco de evento adverso evitável.",
@@ -2719,7 +2719,7 @@ const CASES = [
   },
   {
     "id": "DIV-35",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de prontuário eletrônico integrado, ao realizar preenchimento automático por copiar/colar, pressionado por metas numéricas de produção por turno, o trabalhador preencheu evoluções de forma mecânica sem tempo para escuta qualificada. A situação envolve diretamente propagação de erro diagnóstico entre turnos, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O produtivismo e a sobrecarga organizacional esvaziam o vínculo terapêutico e aumentam o risco de omissão de informações clínicas relevantes.",
@@ -2727,7 +2727,7 @@ const CASES = [
   },
   {
     "id": "DIV-36",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em ouvidoria ativa do SUS, na etapa de classificação automática de manifestações, um algoritmo de agendamento concentrou casos de alta complexidade no mesmo horário e o trabalhador, já no limite emocional, não conseguiu realizar acolhimento integral. A situação envolve diretamente denúncia grave de racismo institucional arquivada como dúvida, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Regra de agendamento cega à complexidade clínica (Bug) agrava a sobrecarga assistencial (Burnout), comprometendo vínculo e resolutividade.",
@@ -2735,7 +2735,7 @@ const CASES = [
   },
   {
     "id": "DIV-37",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de urgência e emergência, ao conduzir protocolo de sepse com alertas em cascata, um painel de indicadores territoriais apresentou dados defasados por falha de sincronização entre e-SUS e base municipal. A situação envolve diretamente fadiga de alertas e atraso na primeira hora, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "A inconsistência na extração de dados distorce o diagnóstico situacional e induz decisões equivocadas de alocação de equipe.",
@@ -2743,7 +2743,7 @@ const CASES = [
   },
   {
     "id": "DIV-38",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado à atenção psicossocial, durante transcrição automática de consulta, acumulando demandas de dois setores simultaneamente por falta de cobertura de férias, o profissional teve lapso de conferência na etapa final do cuidado. A situação envolve diretamente quebra de sigilo e exposição de dados sensíveis, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O acúmulo de funções e a fadiga decisória elevam diretamente a probabilidade de erro humano não intencional em processos críticos.",
@@ -2751,7 +2751,7 @@ const CASES = [
   },
   {
     "id": "DIV-39",
-    "category": "Diversos", 
+    "category": "Bônus", 
     "prompt": "Na rotina assistencial de gestão de escalas e plantões, no momento de distribuição automatizada de cobertura, o software de apoio sugeriu conduta desatualizada por falta de manutenção e o profissional, fatigado após múltiplas interrupções, aplicou sem confrontar o protocolo vigente. A situação envolve diretamente dobras consecutivas sem intervalo mínimo de descanso, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Base desatualizada do sistema (Bug) encontra baixa energia cognitiva para checagem crítica (Burnout), elevando o risco de conduta inadequada.",
@@ -2759,7 +2759,7 @@ const CASES = [
   },
   {
     "id": "DIV-40",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de vigilância integrada, ao realizar cruzamento de bases e-SUS e SINAN, um sistema de triagem automática rebaixou a prioridade clínica por não reconhecer sintomas atípicos descritos fora do formulário fechado. A situação envolve diretamente falha de interoperabilidade deixando território sem resposta, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Viés de desenho do formulário e baixa sensibilidade do algoritmo atrasam o acesso oportuno de casos potencialmente graves.",
@@ -2767,7 +2767,7 @@ const CASES = [
   },
   {
     "id": "DIV-41",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em acolhimento multiprofissional na UBS, na etapa de resumo automático de queixas por IA, diante de filas extensas e cobranças constantes no balcão/recepção, a equipe reduziu orientações educativas essenciais ao usuário. A situação envolve diretamente sinais sutis de violência doméstica apagados no resumo, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O estresse crônico e a pressão por vazão rápida prejudicam o letramento em saúde e aumentam retornos evitáveis e insegurança no autocuidado.",
@@ -2775,7 +2775,7 @@ const CASES = [
   },
   {
     "id": "DIV-42",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de regulação estadual de leitos, ao conduzir algoritmo de priorização de transferência, uma triagem digital classificou incorretamente o risco territorial e a equipe reduzida, focada apenas em apagar incêndios, suspendeu a visita domiciliar prioritária. A situação envolve diretamente viés de cadastro que penaliza municípios menores, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Falha de estratificação automatizada (Bug) associada à escassez de equipe e estresse (Burnout) amplia iniquidades de acesso no território.",
@@ -2783,7 +2783,7 @@ const CASES = [
   },
   {
     "id": "DIV-43",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado ao teleatendimento e telessaúde, durante triagem inicial por chatbot, uma planilha automatizada de agenda e encaminhamentos trocou códigos de prioridade após erro de fórmula. A situação envolve diretamente idoso com dificuldade digital sem canal humano alternativo, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Erro lógico na automação desorganiza a fila assistencial e expõe usuários em condição crítica a espera prolongada.",
@@ -2791,7 +2791,7 @@ const CASES = [
   },
   {
     "id": "DIV-44",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de uma reunião de matriciamento eMulti, no momento de painel de produtividade por profissional, após sucessivos plantões noturnos em dobra, o trabalhador apresentou lentidão de raciocínio clínico e dificuldade de articular a rede de apoio. A situação envolve diretamente redução de visitas conjuntas para bater meta numérica, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "A privação de sono e o esgotamento profissional reduzem a capacidade de julgamento complexo e afetam a continuidade do cuidado no SUS.",
@@ -2799,7 +2799,7 @@ const CASES = [
   },
   {
     "id": "DIV-45",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de prontuário eletrônico integrado, ao realizar preenchimento automático por copiar/colar, o sistema disparou dezenas de alertas repetitivos de baixa relevância enquanto a equipe, exausta no fim do turno, silenciou os avisos sem conferir o caso crítico. A situação envolve diretamente propagação de erro diagnóstico entre turnos, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "Fadiga de alarmes mal calibrados (Bug) soma-se ao esgotamento da equipe (Burnout), criando ponto cego grave para deterioração clínica.",
@@ -2807,7 +2807,7 @@ const CASES = [
   },
   {
     "id": "DIV-46",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Durante atuação em ouvidoria ativa do SUS, na etapa de classificação automática de manifestações, um algoritmo de apoio à decisão sugeriu conduta padronizada baseada apenas no código CID, ignorando comorbidades registradas em texto livre. A situação envolve diretamente denúncia grave de racismo institucional arquivada como dúvida, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "O modelo algorítmico opera com regras rígidas e não interpreta variáveis clínicas contextuais, gerando recomendação incompleta ou inadequada.",
@@ -2815,7 +2815,7 @@ const CASES = [
   },
   {
     "id": "DIV-47",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "No cotidiano de urgência e emergência, ao conduzir protocolo de sepse com alertas em cascata, após 10 horas seguidas de atendimento sem pausa e com equipe reduzida, o profissional acelerou a consulta e deixou de investigar sinais de alerta. A situação envolve diretamente fadiga de alertas e atraso na primeira hora, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "Exaustão física e cognitiva decorrente de subdimensionamento e jornadas extensas compromete a atenção sustentada e a segurança do cuidado.",
@@ -2823,7 +2823,7 @@ const CASES = [
   },
   {
     "id": "DIV-48",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em serviço do SUS voltado à atenção psicossocial, durante transcrição automática de consulta, um assistente de IA gerou resumo automático incompleto da consulta e o profissional, sobrecarregado por atrasos na agenda, validou o texto sem revisá-lo. A situação envolve diretamente quebra de sigilo e exposição de dados sensíveis, exigindo análise crítica da equipe.",
     "verdict": "Ambos",
     "risk": "O offloading cognitivo induzido por ferramenta imprecisa (Bug) combinado à pressão por tempo (Burnout) propaga erros no prontuário e no plano terapêutico.",
@@ -2831,7 +2831,7 @@ const CASES = [
   },
   {
     "id": "DIV-49",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Na rotina assistencial de gestão de escalas e plantões, no momento de distribuição automatizada de cobertura, uma atualização no prontuário eletrônico ocultou alertas de alergia e duplicidade entre unidades da rede. A situação envolve diretamente dobras consecutivas sem intervalo mínimo de descanso, exigindo análise crítica da equipe.",
     "verdict": "Bug",
     "risk": "Falha de integração e regressão de software comprometem barreiras de segurança assistencial, elevando o risco de evento adverso evitável.",
@@ -2839,7 +2839,7 @@ const CASES = [
   },
   {
     "id": "DIV-50",
-    "category": "Diversos",
+    "category": "Bônus",
     "prompt": "Em plantão/turno de vigilância integrada, ao realizar cruzamento de bases e-SUS e SINAN, pressionado por metas numéricas de produção por turno, o trabalhador preencheu evoluções de forma mecânica sem tempo para escuta qualificada. A situação envolve diretamente falha de interoperabilidade deixando território sem resposta, exigindo análise crítica da equipe.",
     "verdict": "Burnout",
     "risk": "O produtivismo e a sobrecarga organizacional esvaziam o vínculo terapêutico e aumentam o risco de omissão de informações clínicas relevantes.",
