@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bug ou Burnout? — O Plantão da Auditoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .rules-header .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rules-callout {
+      display: block;
+    }
+
+    .urgency-panel .panel-header {
+      margin-bottom: 18px;
+    }
+
+    .urgency-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .urgency-empty-card {
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .verdict-reveal-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(21, 34, 56, 0.12);
+    }
+
+    .verdict-answer {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-light);
+      border-left: 4px solid var(--teal);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-dark);
+      display: grid;
+      gap: 10px;
+    }
+
+    .verdict-answer[hidden] {
+      display: none;
+    }
+
+    .verdict-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .verdict-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .cat-btn:disabled,
+    .score-controls .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .case-text,
+    #caseDescription {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .podium-panel { max-width: 900px; margin: 0 auto; }
+    .podium-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; margin: 28px 0; }
+    .podium-place {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #152238;
+      border: 1px solid rgba(21,34,56,.12);
+      min-height: 118px;
+    }
+    .podium-place * { color: inherit; }
+    .podium-place .podium-label,
+    .podium-place .podium-info span:last-child { color: #526174; }
+    .podium-first { min-height: 150px; border: 2px solid #e2b93b; }
+    .podium-second { border: 2px solid #aab5c2; }
+    .podium-third { border: 2px solid #bd865b; }
+    .podium-medal { font-size: 2.4rem; }
+    .podium-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .podium-label { font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--text-muted); }
+    .podium-info strong { overflow-wrap: anywhere; }
+    .podium-info span:last-child { color: var(--text-muted); font-size: .9rem; }
+    .podium-status {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #eef2f7;
+      color: #152238;
+      margin-bottom: 18px;
+    }
+    .tie-break-choice {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #eef2f7;
+      color: #152238;
+      border: 1px solid rgba(21,34,56,.12);
+    }
+    .tie-break-choice p { color: #344256; }
+    .tie-break-choice p { margin: 8px 0 12px; }
+    .tie-team-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 680px) { .podium-list { grid-template-columns: 1fr; } .podium-first { min-height: 118px; } }
+  </style>
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Barra superior persistente -->
+    <header class="topbar">
+      <div class="brand" id="btnHomeBrand" role="button" tabindex="0" title="Voltar ao início">
+        <span class="brand-dot"></span>
+        <span>BUG OU BURNOUT?</span>
+      </div>
+      <nav class="topbar-actions" aria-label="Navegação principal">
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="view-home">Início</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="view-rules">Como Jogar</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="view-board">Tabuleiro</button>
+        <button type="button" class="btn btn-coral btn-sm" data-nav="view-urgency">Desafio de Urgência</button>
+      </nav>
+    </header>
+
+    <!-- TELA 1: CAPA / LOBBY -->
+    <section id="view-home" class="view active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill">AUDITORIA • ÉTICA • IA • SUS</span>
+          <h1>BUG OU<br />BURNOUT?</h1>
+          <p class="subtitle">
+            <strong>Plantão da Auditoria:</strong> Identifique se a falha é erro técnico/algorítmico (<strong>Bug</strong>), sobrecarga/exaustão
+            (<strong>Burnout</strong>) ou <strong>Ambos</strong> e defenda a conduta ética.
+          </p>
+          <div class="hero-buttons">
+            <button type="button" class="btn btn-primary btn-lg" id="btnStartGame">▶ Iniciar Auditoria</button>
+            <button type="button" class="btn btn-secondary btn-lg" data-nav="view-rules">🎮 Como Jogar</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="preview-wheel-ring">
+            <div class="preview-wheel"></div>
+            <div class="preview-center">
+              <span>7 ÁREAS</span>
+              <strong>350 CASOS</strong>
+            </div>
+          </div>
+          <p class="visual-caption">
+            6 equipes • 15 desafios de urgência
+          </p>
+        </div>
+      </div>
+    </section>
+
+   
+<!-- TELA 2: COMO JOGAR -->
+<section id="view-rules" class="view">
+  <div class="panel rules-panel">
+    <div class="panel-header rules-header">
+      <div>
+        <span class="pill">REGRAS RÁPIDAS</span>
+        <h2>Como Jogar: Plantão da Auditoria</h2>
+        <p class="rules-lead">
+          Forme as equipes, sorteie a área, analise o caso e defenda a conduta ética no SUS.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" data-nav="view-board">
+        Ir para o Tabuleiro →
+      </button>
+    </div>
+
+    <div class="rules-grid">
+      <article class="rule-card">
+        <span class="step-badge">1</span>
+        <h3>Equipes e Sorteio</h3>
+        <p>
+          <strong>Times:</strong> Defina <strong>1 Auditor Chefe</strong>
+          e divida o grupo entre as <strong>6 áreas de saúde</strong>.
+        </p>
+        <p>
+          <strong>Rodada:</strong> Gire a roda ou escolha uma área.
+          Joga apenas a equipe sorteada. No <strong>Bônus</strong>,
+          todas disputam.
+        </p>
+      </article>
+
+      <article class="rule-card rule-card-highlight">
+        <span class="step-badge step-badge-coral">2</span>
+        <h3>Carta na Tela (60s)</h3>
+        <p>
+          <strong>Auditor:</strong> Clique em <strong>Iniciar</strong>
+          assim que a carta abrir.
+        </p>
+        <p>
+          <strong>Equipe:</strong> Diagnostique
+          (<strong>Bug, Burnout ou Ambos</strong>) e defenda a
+          <strong>conduta ética no SUS</strong> antes dos
+          <strong>60s</strong> acabarem.
+        </p>
+      </article>
+      <article class="rule-card">
+        <span class="step-badge">3</span>
+        <h3>Veredito e Placar</h3>
+        <p>
+          <strong>Pontos:</strong> O Auditor revela o gabarito,
+          avalia a defesa e atualiza o placar
+          (<strong>+1</strong> por acerto, <strong>-1</strong> por erro;
+          <strong>dobro</strong> no <strong>Bônus</strong>).
+        </p>
+        <p>
+          <strong>Fim de Jogo:</strong> Quem fizer
+          <strong>10 pontos</strong> vence. O restante do pódio
+          segue o placar, com desempate no
+          <strong>Desafio de Urgência (30s)</strong>.
+        </p>
+      </article>
+    </div>
+
+    <div class="rules-footer-grid">
+      <div class="verdict-legend">
+        <span>
+          <i class="dot dot-bug"></i>
+          <strong>Bug:</strong> Falha técnica (sistema, dado ou regra).
+        </span>
+        <span>
+          <i class="dot dot-burnout"></i>
+          <strong>Burnout:</strong> Exaustão (fadiga, sobrecarga ou falta de apoio).
+        </span>
+        <span>
+          <i class="dot dot-both"></i>
+          <strong>Ambos:</strong> Falha técnica + exaustão.
+        </span>
+      </div>
+
+      <div class="callout-box rules-callout">
+        <strong>Lembrete do Auditor</strong>
+        <ul>
+          <li><strong>Tempo:</strong> <strong>60s</strong> na rodada | <strong>30s</strong> no desempate.</li>
+          <li><strong>Meta:</strong> <strong>10 pontos</strong> encerra a partida.</li>
+          <li><strong>Empate:</strong> Resolvido no <strong>Desafio de Urgência</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- TELA 3: TABULEIRO DA RODA + CATEGORIAS + PLACAR -->
+    <section id="view-board" class="view">
+      <div class="board-layout">
+        <div class="panel wheel-panel">
+          <div class="panel-header">
+            <div>
+              <span class="pill">CENTRAL DO PLANTÃO</span>
+              <h2>Sorteie ou Escolha a Categoria</h2>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetUsed">↺ Liberar Casos Usados</button>
+          </div>
+
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <div class="wheel-outer">
+              <div class="wheel" id="categoryWheel"></div>
+              <button type="button" class="wheel-hub" id="btnSpinWheel" title="Girar roda para sortear categoria">
+                GIRAR
+              </button>
+            </div>
+          </div>
+
+          <div id="spinResultBanner" class="spin-banner" aria-live="polite">
+            Clique em <strong>GIRAR</strong> para sortear ou escolha uma categoria abaixo.
+          </div>
+
+          <div class="category-buttons" id="categoryButtons"></div>
+        </div>
+
+        <aside class="panel scoreboard-panel">
+          <div class="scoreboard-head">
+            <h3>Placar das Equipes</h3>
+            <button type="button" class="btn btn-ghost btn-xs" id="btnResetScores" title="Zerar placar">Zerar</button>
+          </div>
+          <p class="muted-sm">Clique em +1 ou -1 para registrar a validação do Auditor Chefe.</p>
+
+          <div class="score-list" id="scoreList"></div>
+
+          <div class="urgency-box">
+            <h4>Empate no Plantão?</h4>
+            <p>Abra o modo de desempate rápido com cronômetro de 30 segundos.</p>
+            <button type="button" class="btn btn-coral btn-sm btn-full" data-nav="view-urgency">
+              ⚡ Ir para Desafio de Urgência
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TELA 4: PÓDIO / RESULTADO FINAL -->
+    <section id="view-podium" class="view">
+      <div class="panel podium-panel">
+        <div class="panel-header">
+          <div>
+            <span class="pill">FIM DE JOGO</span>
+            <h2>🏆 Pódio da Auditoria</h2>
+            <p class="rules-lead">A primeira equipe a alcançar 10 pontos encerra a partida e garante o 1º lugar.</p>
+          </div>
+        </div>
+        <div id="podiumStatus" class="podium-status" aria-live="polite"></div>
+        <div id="podiumList" class="podium-list"></div>
+        <div class="hero-buttons">
+          <button type="button" class="btn btn-coral" id="btnPodiumTie" data-nav="view-urgency" hidden>⚡ Ir para desafio de desempate</button>
+          <button type="button" class="btn btn-primary" id="btnResetGame">↻ Nova partida</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 5: DESAFIO DE URGÊNCIA -->
+    <section id="view-urgency" class="view">
+      <div class="panel urgency-panel">
+        <div class="case-top">
+          <div class="case-meta">
+            <span class="case-id urgency-tag">URGÊNCIA</span>
+            <span class="case-cat urgency-cat">DESEMPATE • 30s</span>
+          </div>
+          <div class="timer-box" aria-live="polite">
+            <span class="timer-display" id="urgencyTimerDisplay">00:30</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnToggleUrgencyTimer">Iniciar 30s</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetUrgencyTimer">Resetar</button>
+          </div>
+        </div>
+
+        <div class="panel-header">
+          <div>
+            <h2>Desafio de Urgência</h2>
+            <p class="rules-lead">
+              Sorteie um caso crítico e o Auditor Chefe dispara os <strong>30s</strong> para a decisão rápida.
+            </p>
+          </div>
+          <div class="case-actions">
+            <button type="button" class="btn btn-coral" id="btnDrawUrgency">⚡ Sortear Caso de Urgência</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="view-board">← Tabuleiro</button>
+          </div>
+        </div>
+
+        <div id="urgencyCardBox" class="case-card urgency-card urgency-empty-card">
+          <p class="case-text" style="margin-bottom: 0;">
+            Clique em <strong>Sortear Caso de Urgência</strong> para carregar um cenário de desempate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL / JANELA DE VEREDITO (60s) — MESMO LAYOUT INICIAL -->
+    <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="case-cat" id="caseCategoryBadge">CATEGORIA</span>
+            <h3 id="caseModalTitle" style="margin-top: 8px;">Caso em Análise</h3>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCloseCaseModal" aria-label="Fechar carta">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="case-top" style="margin-bottom: 0;">
+            <span class="case-id" id="caseIdBadge">#001</span>
+            <div class="timer-box" aria-live="polite">
+              <span class="timer-display" id="caseTimerDisplay">01:00</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnToggleCaseTimer">Iniciar 60s</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnResetCaseTimer">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h4>Cenário do Plantão</h4>
+            <p id="caseDescription"></p>
+          </div>
+
+          <div class="verdict-reveal-box">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRevealVerdict">Revelar Veredito do Auditor</button>
+            <div id="caseVerdictContent" class="verdict-answer" hidden></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary btn-sm" id="btnDoneCaseModal">Concluir Análise</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./cases.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
